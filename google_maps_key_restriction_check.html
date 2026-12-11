@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Maps API Key Restriction Check</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:850px;margin:36px auto;padding:0 18px;color:#202124}
+.panel{border:1px solid #dadce0;border-radius:10px;padding:18px;margin:18px 0}
+.notice{background:#fff6e5;border-left:4px solid #b26a00;padding:14px;border-radius:6px}
+input{box-sizing:border-box;width:100%;padding:11px;border:1px solid #aaa;border-radius:6px}
+button{padding:10px 15px;background:#1a73e8;color:white;border:0;border-radius:6px;cursor:pointer}
+#map{height:320px;background:#f1f3f4;border-radius:8px;display:grid;place-items:center;color:#555}
+#status{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>Google Maps API Key Restriction Check</h1>
+<p>Use this page to check whether an <strong>authorized test key</strong> can load the Maps JavaScript API from this hosted page's origin.</p>
+<div class="notice"><strong>Authorization required:</strong> Do not enter a key copied from NWKRTC or another third-party website unless its owner has explicitly authorized this test. Loading the API may consume quota or incur charges. Ask the project owner for a temporary test key or have them perform the check.</div>
+<section class="panel">
+<h2>Run the check</h2>
+<p>Host this file on the exact origin approved by the project owner. Then enter the authorized test key.</p>
+<label for="apiKey"><strong>Authorized test API key</strong></label><br><br>
+<input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste authorized test key">
+<p><button id="loadBtn" type="button">Load Maps JavaScript API</button></p>
+<p id="status" role="status">Status: Not tested.</p>
+</section>
+<section class="panel"><h2>Map result</h2><div id="map">Map will appear here if the API loads.</div></section>
+<section class="panel">
+<h2>Interpretation</h2>
+<ul>
+<li><strong>Map loads:</strong> The key was accepted for this request from this page origin. This does not prove that other APIs are enabled or that the key is unrestricted.</li>
+<li><strong>RefererNotAllowedMapError:</strong> This page's origin is not allowed by the website restrictions.</li>
+<li><strong>ApiNotActivatedMapError:</strong> Maps JavaScript API may not be enabled for the project.</li>
+<li><strong>InvalidKeyMapError:</strong> The key may be invalid, deleted, or unusable.</li>
+<li><strong>Quota or billing error:</strong> The project owner must review quota and billing configuration.</li>
+</ul>
+<p>Only the project owner can conclusively inspect API restrictions in Google Cloud Console. Check the browser developer console for the exact Google Maps error.</p>
+</section>
+<script>
+const btn=document.getElementById('loadBtn');
+const input=document.getElementById('apiKey');
+const status=document.getElementById('status');
+btn.addEventListener('click',()=>{
+  const key=input.value.trim();
+  if(!key){status.textContent='Status: Enter an authorized test key.';return;}
+  if(window.google?.maps){status.textContent='Maps API is already loaded. Reload this page for a fresh test.';return;}
+  btn.disabled=true;
+  status.textContent='Requesting Maps JavaScript API… Check the browser console for authorization errors.';
+  window.initRestrictionCheckMap=()=>{
+    document.getElementById('map').textContent='';
+    new google.maps.Map(document.getElementById('map'),{center:{lat:17.385,lng:78.4867},zoom:10});
+    status.textContent='Maps API loaded and map initialized from this page origin. This confirms acceptance for this request only.';
+    btn.disabled=false;
+  };
+  window.gm_authFailure=()=>{
+    status.textContent='Google Maps authentication failed. Inspect the browser console for the specific error.';
+    btn.disabled=false;
+  };
+  const script=document.createElement('script');
+  script.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&callback=initRestrictionCheckMap';
+  script.async=true;
+  script.onerror=()=>{
+    status.textContent='The Maps API script could not be loaded. Inspect the browser console and network panel.';
+    btn.disabled=false;
+  };
+  document.head.appendChild(script);
+});
+</script>
+</body></html>
