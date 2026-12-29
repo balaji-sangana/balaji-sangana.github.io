@@ -1,0 +1,71 @@
+:root{color-scheme:dark;--mint:#57efdc;--line:#233039;--gray:#aab9c5}
+*{box-sizing:border-box}
+body{margin:0;background:#080d12;color:#f4f8fa;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1160px,88%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,nav,.actions,.btn,.social,footer,.heading,.label,.heading a{display:flex;align-items:center}
+.bar,.heading{justify-content:space-between}
+.bar{min-height:84px}
+a{color:inherit;text-decoration:none}
+a:hover,a[aria-current],em,.label,.heading a,.vendor,p a,.read{color:var(--mint)}
+em{font-style:normal}
+.brand{font:bold 26px Consolas,monospace;letter-spacing:-2px}
+nav,.social,footer{gap:30px;color:var(--gray);font-size:15px;font-weight:500}
+.btn{justify-content:center;gap:10px;padding:12px 21px;border-radius:8px;border:1px solid #41505b;font-size:15px;font-weight:600;transition:.2s}
+.btn:hover,.card:target,a.card:hover{border-color:var(--mint);background:#112127}
+.small{padding:8px 16px;color:var(--mint);border-color:#387b76}
+.primary{background:var(--mint);color:#061b1a;border-color:transparent}
+.primary:hover{background:#affff2;color:#081519}
+main{min-height:68vh;padding-bottom:72px}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(540px,45vw,630px);padding:64px 0}
+.hero>div{width:59%;z-index:1}
+.hero img{position:absolute;width:46%;right:-2%;height:auto}
+.label,.read,.tags{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1.45px;gap:12px}
+i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px #57efdc99}
+h1,h2{line-height:1.14;margin:0;letter-spacing:-.035em}
+h1{font-size:clamp(42px,5vw,72px);padding:70px 0 32px}
+.hero h1{font-size:clamp(48px,6.05vw,82px);letter-spacing:-.06em;padding:15px 0}
+.hero h2{font-size:clamp(19px,1.9vw,26px);font-weight:500;letter-spacing:-.02em}
+p{font-size:18px;color:var(--gray);max-width:740px;line-height:1.68;margin:20px 0}
+.hero p{max-width:540px}
+.actions,.social{gap:14px;flex-wrap:wrap;margin-top:30px}
+.social{gap:25px;margin-top:25px}
+.work,.row,footer{border-top:1px solid var(--line)}
+.heading{padding-top:40px}
+.heading h2{font-size:32px}
+.heading a{gap:8px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:26px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:26px;background:#0d151d;transition:.2s}
+.card h2{font-size:22px;margin:18px 0 10px}
+.card p{font-size:16px;margin:10px 0}
+.card .label svg{width:35px;height:35px;padding:7px;border-radius:8px;background:#143130}
+.tags{letter-spacing:.4px;font-size:11px;margin:12px 0}
+.tag{display:inline-block;padding:4px 7px;margin:2px;background:#1b2a35;border-radius:4px}
+.row{display:grid;grid-template-columns:25% 1fr;padding:30px 0}
+.row .label{align-self:start;padding-top:6px}
+.row p{margin:8px 0 0}
+footer{padding:30px 65px 42px 0;flex-wrap:wrap}
+footer b{margin-right:auto}
+iframe{margin-top:32px;width:100%;height:85vh;border:0}
+body #portfolio-ai .fab{width:46px;height:46px;color:var(--mint);border:1px solid #387b76;background:#112127}
+body #portfolio-ai .box{width:min(370px,calc(100vw - 44px))}
+body #portfolio-ai .msgs{height:min(310px,45vh)}
+@media(max-width:960px){
+nav{gap:16px}.grid{grid-template-columns:repeat(2,1fr)}.hero p{font-size:16px}.btn{padding:10px 14px}.row{grid-template-columns:32% 1fr}
+}
+@media(max-width:800px){
+.bar{flex-wrap:wrap;padding:16px 0;gap:16px}
+nav{order:3;width:100%;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px}
+.hero{flex-direction:column;padding:48px 0 10px}
+.hero>div{width:100%}.hero img{position:static;width:min(90%,360px);margin-top:12px}
+.hero h1{font-size:10.8vw}.hero h2{line-height:1.35}
+.row,.grid{grid-template-columns:1fr;gap:14px}
+.heading h2{font-size:24px}.heading a{font-size:13px}
+footer{gap:14px;font-size:13px}footer b{width:100%}
+.actions{gap:10px}.btn{font-size:14px;padding:11px 12px;gap:6px}
+p{overflow-wrap:anywhere}
+}
+@media(max-width:550px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.actions .btn{flex:1 0 auto}.card{padding:20px}
+}
