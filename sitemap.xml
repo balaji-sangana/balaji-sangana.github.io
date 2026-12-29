@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://balaji-sangana.is-a.dev/</loc></url>
   <url><loc>https://balaji-sangana.is-a.dev/research.html</loc></url>
-  <url><loc>https://balaji-sangana.is-a.dev/research/w3c-session-management.html</loc></url>
+  <url><loc>https://balaji-sangana.is-a.dev/research/ttd-sqli.html</loc></url>
   <url><loc>https://balaji-sangana.is-a.dev/research/ppac-reflected-xss.html</loc></url>
   <url><loc>https://balaji-sangana.is-a.dev/research/certping-jwt.html</loc></url>
+  <url><loc>https://balaji-sangana.is-a.dev/research/ibef-reflected-xss.html</loc></url>
+  <url><loc>https://balaji-sangana.is-a.dev/research/w3c-session-management.html</loc></url>
   <url><loc>https://balaji-sangana.is-a.dev/research/adidas-session-management.html</loc></url>
   <url><loc>https://balaji-sangana.is-a.dev/research/bis-html-injection.html</loc></url>
   <url><loc>https://balaji-sangana.is-a.dev/research/zepto-session-management.html</loc></url>
-  <url><loc>https://balaji-sangana.is-a.dev/research/ttd-sqli.html</loc></url>
   <url><loc>https://balaji-sangana.is-a.dev/research/codetantra-session-management.html</loc></url>
-  <url><loc>https://balaji-sangana.is-a.dev/research/ibef-reflected-xss.html</loc></url>
   <url><loc>https://balaji-sangana.is-a.dev/research/graphy-session-management.html</loc></url>
   <url><loc>https://balaji-sangana.is-a.dev/projects.html</loc></url>
   <url><loc>https://balaji-sangana.is-a.dev/experience.html</loc></url>

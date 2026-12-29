@@ -65,9 +65,8 @@ em {font-style:normal; color:var(--mint)}
 /* Header */
 .topbar {position:sticky; top:0; z-index:10; background:#070c11f2; backdrop-filter:blur(18px); border-bottom:1px solid #a1bedd1f}
 .bar {min-height:var(--header); justify-content:space-between; gap:24px}
-.brand {font:700 20px Space,Geist,sans-serif; gap:11px; letter-spacing:-.035em; white-space:nowrap}
-.brand img {width:41px; height:auto}
-.bar nav {display:flex; align-items:center; gap:clamp(21px,2.6vw,40px)}
+.brand {font:700 20px Space,Geist,sans-serif; letter-spacing:-.035em; white-space:nowrap}
+.bar nav {display:flex; align-items:center; gap:clamp(18px,2.05vw,33px)}
 .bar nav a {position:relative; padding:12px 0; color:var(--copy); font-size:15px; font-weight:500}
 .bar nav a:hover, .bar nav a[aria-current], footer a:hover, footer button:hover, .social a:hover, .icon-button:hover {color:var(--mint)}
 .bar nav a[aria-current]::after {content:""; height:2px; position:absolute; bottom:3px; width:18px; left:calc(50% - 9px); background:var(--mint); border-radius:10px}
@@ -136,6 +135,27 @@ em {font-style:normal; color:var(--mint)}
 .shortcuts a:last-child {border:0}
 .shortcuts svg:first-child,.shortcuts a:hover {color:var(--mint)}
 .shortcuts svg:last-child {margin-left:auto; color:var(--sub)}
+
+/* Researcher-assigned severity and open-source work */
+.featured .heading {margin-bottom:10px}
+.rating-link,.rating,.severity,.source-kind {display:flex; align-items:center; gap:8px}
+.rating-link {width:fit-content; font-size:15px; color:var(--copy); margin-bottom:25px}
+.rating-link svg {width:16px}
+.rating-link:hover {color:var(--mint)}
+.rating {margin-top:15px; font-size:14px; color:var(--copy); flex-wrap:wrap}
+.severity {width:fit-content; border-radius:6px; padding:5px 10px; color:#ffb0a5; border:1px solid #87443e; background:#301c20; font:600 12px/1.4 Geist,sans-serif; white-space:nowrap}
+.severity::before {content:""; border-radius:50%; background:#ff8373; width:6px; height:6px}
+.featured .study {position:relative}
+.featured .severity {position:absolute; left:14px; top:14px; background:#281619f5}
+.archive .severity {margin-bottom:14px}
+.choices button[data-topic="High"][aria-pressed="true"] {border-color:#87443e; color:#ffb0a5; background:#301c20}
+.contributions .contribution {padding:25px; transition:border-color .2s,transform .2s}
+.contribution:hover {border-color:var(--accent); transform:translateY(-3px)}
+.contribution h3 {margin-top:24px; font-size:25px}
+.contribution p {line-height:1.65}
+.source-kind {font:600 14px/1.4 var(--mono); color:var(--accent)}
+.source-kind svg:last-child {margin-left:auto}
+.about p a {color:var(--mint); text-decoration:underline; text-underline-offset:3px}
 
 /* Interior pages */
 .inner {padding-block:clamp(46px,5vw,78px) 94px; min-height:65vh}
@@ -264,7 +284,6 @@ kbd {padding:1px 5px; border:1px solid var(--line); border-radius:4px}
   .bar nav {gap:18px}
   .bar nav a {font-size:14px}
   .brand {font-size:18px; gap:8px}
-  .brand img {width:36px}
   .tools {gap:9px}
   .hero .container {min-height:530px; padding-block:56px}
   .hero p {max-width:440px}
@@ -296,6 +315,9 @@ kbd {padding:1px 5px; border:1px solid var(--line); border-radius:4px}
   .cards.archive {grid-template-columns:repeat(2,minmax(0,1fr))}
   .byline {font-size:13px}
   .details {padding:17px}
+  .contributions .contribution {padding:18px}
+  .contribution h3 {font-size:21px}
+  .source-kind {font-size:12px}
   .details .overline {font-size:11px; letter-spacing:.035em}
   .byline svg {display:none}
   .details h3 {font-size:20px}
@@ -312,11 +334,16 @@ kbd {padding:1px 5px; border:1px solid var(--line); border-radius:4px}
   .tools {gap:2px}
   .tools .primary {display:none}
   .hero {display:flex; flex-direction:column}
-  .hero .container {min-height:auto; padding-block:46px 0}
+  .contributions .contribution {padding:22px}
+  .contribution h3 {margin-top:16px; font-size:23px}
+  .source-kind {font-size:14px}
+  .rating-link {font-size:14px; margin-bottom:20px}
+  .contributions .heading {align-items:start; flex-direction:column}
+  .hero .container {min-height:auto; padding-block:0 24px; margin-top:clamp(-74px,-12vw,-40px)}
   .hero-copy {width:100%}
-  .scene {position:relative; width:100%; order:2; margin-top:-12px; height:clamp(270px,63vw,395px)}
+  .scene {position:relative; width:100%; height:clamp(215px,60vw,348px)}
   .scene img {object-position:50% 50%}
-  .scene::after {background:linear-gradient(0deg,var(--bg),transparent 19%,transparent 70%,var(--bg) 99%)}
+  .scene::after {background:linear-gradient(0deg,var(--bg) 2%,#070c11d4 12%,transparent 45%),linear-gradient(90deg,#070c1126,transparent)}
   .hero h1 {font-size:clamp(38px,11.35vw,70px)}
   .hero h2 {font-size:clamp(25px,6.85vw,39px); margin:8px 0 16px}
   .hello {font-size:15px; margin-bottom:10px}
@@ -381,6 +408,7 @@ kbd {padding:1px 5px; border:1px solid var(--line); border-radius:4px}
   .heading a svg {width:16px}
   .choices {display:grid; width:100%; grid-template-columns:1fr 1fr}
   .choices button {justify-content:center}
+  .choices button:first-child {grid-column:1/-1}
   .intro h1 {font-size:38px}
 }
 @media(max-width:375px) {
@@ -394,7 +422,7 @@ kbd {padding:1px 5px; border:1px solid var(--line); border-radius:4px}
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {transition:none!important; scroll-behavior:auto!important}
-  .study:hover {transform:none}
+  .study:hover,.contribution:hover {transform:none}
 }
 @media print {
   .topbar,.closing,footer,.filters,.article-grid aside,.pager,.back,.skip {display:none}

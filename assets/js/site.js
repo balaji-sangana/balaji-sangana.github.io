@@ -7,6 +7,18 @@ const entries = [
     "research vulnerabilities reports findings case studies"
   ],
   [
+    "Open-source contributions",
+    "index.html#open-source",
+    "Pull requests for Open-SAE-J1939 and rust-delharc, and a bug report for NASA F Prime.",
+    "open source contributions github nasa fprime open-source"
+  ],
+  [
+    "High-severity findings",
+    "research.html?topic=High",
+    "SQL injection, XSS and JWT findings rated high severity by Balaji.",
+    "severity high ratings sql xss jwt"
+  ],
+  [
     "Projects",
     "projects.html",
     "Government web security, college ERP and DVAT & Domain Recon.",
@@ -27,7 +39,7 @@ const entries = [
   [
     "About Balaji",
     "about.html",
-    "Balaji Sangana is a security researcher based in India. He studies authentication, access control and session security.",
+    "Balaji Sangana is a security researcher based in India. He works across web and mobile applications, APIs, servers and operating systems.",
     "about who balaji profile location"
   ],
   [
@@ -51,8 +63,8 @@ const entries = [
   [
     "Education",
     "education.html",
-    "B.Tech, Computer Science Engineering (IoT) · CGPA 6.98 · Ethical Hacking Essentials from EC-Council Learning.",
-    "education college degree certification cgpa"
+    "B.Tech, Computer Science Engineering (IoT) · CGPA 6.98. Dropped out of the IIT Madras B.Sc. program. Ethical Hacking Essentials from EC-Council Learning.",
+    "education college degree certification cgpa iitm madras"
   ],
   [
     "Home",
@@ -61,10 +73,10 @@ const entries = [
     "home"
   ],
   [
-    "W3C · Session management",
-    "research/w3c-session-management.html",
-    "Sessions stayed active after logout · Fixed",
-    "w3c session management"
+    "Tirumala Tirupati Devasthanams · SQL injection",
+    "research/ttd-sqli.html",
+    "SQL injection in the TTD web application · Reported",
+    "tirumala tirupati devasthanams sql injection"
   ],
   [
     "PPAC · Cross-site scripting",
@@ -77,6 +89,18 @@ const entries = [
     "research/certping-jwt.html",
     "JWT remained valid after logout · Fixed",
     "certping api security"
+  ],
+  [
+    "IBEF · Cross-site scripting",
+    "research/ibef-reflected-xss.html",
+    "Reflected XSS in a web application · Acknowledged",
+    "ibef cross-site scripting"
+  ],
+  [
+    "W3C · Session management",
+    "research/w3c-session-management.html",
+    "Sessions stayed active after logout · Fixed",
+    "w3c session management"
   ],
   [
     "adidas · Session management",
@@ -97,22 +121,10 @@ const entries = [
     "zepto session management"
   ],
   [
-    "Tirumala Tirupati Devasthanams · SQL injection",
-    "research/ttd-sqli.html",
-    "SQL injection in the TTD web application · Reported",
-    "tirumala tirupati devasthanams sql injection"
-  ],
-  [
     "CodeTantra · Session management",
     "research/codetantra-session-management.html",
     "Incomplete session invalidation · Reported",
     "codetantra session management"
-  ],
-  [
-    "IBEF · Cross-site scripting",
-    "research/ibef-reflected-xss.html",
-    "Reflected XSS in a web application · Acknowledged",
-    "ibef cross-site scripting"
   ],
   [
     "Graphy · Session management",
@@ -265,8 +277,9 @@ if ($('.filters')) {
     let count = 0;
     for (const button of choices) button.setAttribute('aria-pressed', String(selected === button));
     for (const study of studies) {
-      const content = normalize(study.textContent + ' ' + study.getAttribute('href'));
-      study.hidden = (topic !== 'All' && topic !== study.dataset.group) ||
+      const content = normalize(study.dataset.org + " " + study.textContent + ' ' + study.getAttribute('href'));
+      const matches = topic === 'All' || topic === study.dataset.group || topic === study.dataset.severity;
+      study.hidden = !matches ||
         !normalize(text).split(/\s+/).every(term => content.includes(term));
       if (!study.hidden) count++;
     }
