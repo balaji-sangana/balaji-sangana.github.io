@@ -52,7 +52,7 @@ const entries = [
     "Contact",
     "contact.html",
     "balajisangana731@gmail.com · LinkedIn and GitHub profiles.",
-    "email contact reach linkedin github hire phone whatsapp"
+    "email contact reach linkedin github hire"
   ],
   [
     "Résumé",
