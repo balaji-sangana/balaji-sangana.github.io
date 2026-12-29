@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Portfolio analytics | Balaji Sangana</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/admin.css">
+  <script defer src="assets/js/analytics-config.js"></script>
+  <script defer src="assets/js/page-names.js"></script>
+  <script defer src="assets/vendor/supabase/dist/umd/supabase.js"></script>
+  <script defer src="assets/js/admin.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="container bar">
+  <a class="brand" href="index.html">Balaji Sangana</a>
+  <div class="tools">
+    <a class="text-link" href="index.html">← Portfolio</a>
+    <button id="logout" class="btn outline" hidden>Sign out</button>
+  </div>
+</div></header>
+<main class="container">
+  <section id="gate">
+    <div class="cover">
+      <div class="eyebrow">Owner access</div>
+      <h1>Portfolio<br>analytics<em>.</em></h1>
+    </div>
+    <div class="login">
+      <noscript>JavaScript is required for admin sign-in.</noscript>
+      <div id="offline" hidden>
+        <span class="eyebrow">Setup pending</span>
+        <h2>Analytics is offline</h2>
+        <p>Connect the analytics service to enable owner sign-in. No visits are being recorded here.</p>
+        <a class="text-link" href="index.html">Return to portfolio →</a>
+      </div>
+      <form id="password" hidden>
+        <div class="eyebrow">Step 1 of 2</div>
+        <h2>Sign in</h2>
+        <label for="email">Email address</label>
+        <input required type="email" id="email" autocomplete="username">
+        <label for="pass">Password</label>
+        <input required type="password" id="pass" autocomplete="current-password">
+        <button class="btn primary" type="submit">Continue →</button>
+        <p>Only the portfolio owner can access these reports.</p>
+      </form>
+      <form id="second" hidden>
+        <div class="eyebrow">Step 2 of 2</div>
+        <h2 id="factor-title">Verify it’s you</h2>
+        <p id="instruction">Enter the current six-digit code from your authenticator app.</p>
+        <img id="qr" alt="Scan this QR code with your authenticator app" hidden>
+        <label for="otp">Authenticator code</label>
+        <input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+        <button class="btn primary" type="submit">Verify and sign in</button>
+        <button id="cancel" type="button" class="text-link">Back to sign-in</button>
+      </form>
+      <p role="alert" id="message"></p>
+    </div>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="dash-heading">
+      <div><span class="eyebrow">Portfolio analytics</span><h1>Overview<em>.</em></h1></div>
+      <div class="actions">
+        <select id="range" aria-label="Date range">
+          <option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option>
+        </select>
+        <button id="reload" class="btn outline">Refresh</button>
+      </div>
+    </div>
+    <p id="sync" role="status"></p>
+    <div class="metrics">
+      <article><span>Visitors</span><strong id="visitors">—</strong><small>Distinct browsers</small></article>
+      <article><span>Page views</span><strong id="views">—</strong><small>Includes repeat visits</small></article>
+      <article><span>Avg. visible time</span><strong id="avg">—</strong><small>Per page view</small></article>
+      <article><span class="live">Active now</span><strong id="active">—</strong><small>Last 50 seconds</small></article>
+    </div>
+    <div class="dash-panels">
+      <section class="box">
+        <h2>Daily views</h2>
+        <div id="bars"></div>
+        <div id="dates"></div>
+      </section>
+      <section class="box">
+        <h2>Pages open now</h2>
+        <ul id="current"></ul>
+      </section>
+    </div>
+    <section class="box per-page">
+      <div class="dash-heading">
+        <h2>Page activity</h2>
+        <input type="search" placeholder="Find a page…" aria-label="Filter pages" id="filter">
+      </div>
+      <table>
+        <thead><tr><th>Page</th><th>Visitors</th><th>Views</th><th>Avg. time</th><th>Active</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" hidden>No matching pages.</p>
+    </section>
+    <p class="method">Only opted-in browsers are counted. Visitors are estimates based on random browser IDs. Time measures page visibility, not attention. Activity is grouped by the day a view started in India (IST). Active counts can take up to 50 seconds to clear.</p>
+  </section>
+</main>
+</body>
+</html>

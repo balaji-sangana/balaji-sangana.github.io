@@ -3,7 +3,7 @@ const entries = [
   [
     "Research",
     "research.html",
-    "Read 11 case studies on web and API security, including session management and injection.",
+    "Read 13 case studies on accounts, payments, session management, web security and APIs.",
     "research vulnerabilities reports findings case studies"
   ],
   [
@@ -103,15 +103,27 @@ const entries = [
     "ibef cross-site scripting"
   ],
   [
+    "SaveTrip · Payment security",
+    "research/savetrip-payment-validation.html",
+    "Payment validation in the booking process · Confirmed",
+    "savetrip payment validation booking travel retest"
+  ],
+  [
+    "CVCorp · Request security",
+    "research/cvcorp-student-portal.html",
+    "CSRF protection in the CVCorp student portal · Fixed",
+    "cvcorp cross-site request forgery CSRF cross-origin student portal education"
+  ],
+  [
     "W3C · Session management",
     "research/w3c-session-management.html",
-    "Sessions stayed active after logout · Fixed",
+    "W3C sessions remained valid after logout · Fixed",
     "w3c session management"
   ],
   [
     "adidas · Session management",
     "research/adidas-session-management.html",
-    "Session persistence after sign-out · Acknowledged",
+    "Signing out of adidas left the session active · Acknowledged",
     "adidas session management"
   ],
   [
@@ -123,19 +135,19 @@ const entries = [
   [
     "Zepto · Session management",
     "research/zepto-session-management.html",
-    "Sessions stayed active after logout · Duplicate",
+    "Zepto account access persisted after sign-out · Duplicate",
     "zepto session management"
   ],
   [
     "CodeTantra · Session management",
     "research/codetantra-session-management.html",
-    "Incomplete session invalidation · Reported",
+    "Incomplete session invalidation at CodeTantra · Reported",
     "codetantra session management"
   ],
   [
     "Graphy · Session management",
     "research/graphy-session-management.html",
-    "Session persistence after logout · Remediation",
+    "Graphy logout failed to end the session · Remediation",
     "graphy session management"
   ],
   [
