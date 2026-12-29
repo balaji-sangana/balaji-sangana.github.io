@@ -25,7 +25,7 @@ i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 1
 h1,h2{line-height:1.14;margin:0;letter-spacing:-.035em}
 h1{font-size:clamp(42px,5vw,72px);padding:70px 0 32px}
 .hero h1{font-size:clamp(48px,6.05vw,82px);letter-spacing:-.06em;padding:15px 0}
-.hero h2{font-size:clamp(19px,1.9vw,26px);font-weight:500;letter-spacing:-.02em}
+.hero h2{color:var(--mint);font-size:clamp(26px,2.6vw,36px);font-weight:600;letter-spacing:-.02em}
 p{font-size:18px;color:var(--gray);max-width:740px;line-height:1.68;margin:20px 0}
 .hero p{max-width:540px}
 .actions,.social{gap:14px;flex-wrap:wrap;margin-top:30px}
