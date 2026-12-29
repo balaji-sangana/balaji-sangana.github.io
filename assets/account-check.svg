@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 194" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#00c7a0" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#00b398" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" x2=".7" y2="1">
+      <stop stop-color="#195457"/>
+      <stop offset="1" stop-color="#081721"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#58d8c1" opacity=".2"/>
+    </pattern>
+  </defs>
+  <path fill="url(#dots)" d="M0 0h410v194H0z"/>
+  <ellipse cx="202" cy="97" rx="202" ry="96" fill="url(#halo)"/>
+  <g stroke="#59f2cf" opacity=".32">
+    <circle cx="203" cy="97" r="83" stroke-dasharray="2 5"/>
+    <circle cx="203" cy="97" r="65"/>
+    <path d="M32 130h33l32-32h66M33 60h45l20 20h20m121 56h55l37-37h48m-84-39h48l17-17h22m-50 96h28"/>
+  </g>
+  <g fill="#73ffda">
+    <circle cx="65" cy="130" r="2.5"/><circle cx="118" cy="80" r="3"/>
+    <circle cx="331" cy="99" r="2.5"/><circle cx="343" cy="60" r="3"/>
+  </g>
+  <g transform="rotate(-7 201 94)">
+    <rect x="100" y="66" width="195" height="85" rx="14" fill="#06171e" stroke="#1a847d"/>
+    <rect x="105" y="59" width="195" height="85" rx="14" fill="url(#glass)" stroke="#46d4b8" stroke-width="1.5"/>
+    <path d="M122 79h42m8 0h10" stroke="#74ffe0" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#05171a" stroke="#64eacd">
+      <rect x="121" y="96" width="19" height="28" rx="4"/>
+      <rect x="147" y="96" width="19" height="28" rx="4"/>
+      <rect x="173" y="96" width="19" height="28" rx="4"/>
+      <rect x="199" y="96" width="19" height="28" rx="4"/>
+      <rect x="225" y="96" width="19" height="28" rx="4"/>
+      <rect x="251" y="96" width="19" height="28" rx="4"/>
+    </g>
+    <path d="M130 110h1m25 0h1m25 0h1m25 0h1m25 0h1m25 0h1" stroke="#9ffff1" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <path d="M265 25q14 11 36 13v24q0 22-36 40-36-18-36-40V38q22-2 36-13Z" fill="#0c373b" stroke="#71ffe0" stroke-width="2"/>
+  <path d="m249 61 11 11 21-24" stroke="#79ffe0" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+</svg>

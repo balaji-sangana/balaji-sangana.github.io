@@ -1,5 +1,98 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Improper Session Invalidation — CodeTantra | Balaji Sangana</title><style>
-:root{--bg:#0a0a0a;--card:#071c33;--card2:#0a2540;--text:#fff;--muted:#c7c7c7;--theme:#00ffff;--green:#22c55e;--yellow:#facc15}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Courier New",monospace}a{text-decoration:none;color:inherit}.logo{position:fixed;top:18px;left:26px;color:var(--theme);font-size:1.4rem;font-weight:600;z-index:1002}.navbar{position:fixed;top:0;right:0;padding:20px 30px;display:none;z-index:1000}.navbar a{margin-left:15px;position:relative}.navbar a:after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--theme);transition:.3s}.navbar a:hover:after{width:100%}.page{padding:120px 8% 80px;max-width:1100px;margin:auto}.back{color:var(--theme);display:inline-block;margin-bottom:30px}.hero{border-left:4px solid var(--theme);padding:26px;background:linear-gradient(90deg,var(--card),var(--card2));border-radius:10px}.hero h1{color:var(--theme);margin:0 0 15px;font-size:2.2rem}.meta{display:flex;gap:10px;flex-wrap:wrap}.badge{padding:6px 10px;border:1px solid var(--theme);border-radius:20px;color:var(--theme);font-size:.78rem}.status{border-color:var(--green);color:var(--green)}section{margin-top:34px;background:rgba(7,28,51,.55);padding:26px;border-radius:10px}h2{color:var(--theme);font-size:1.25rem}p,li{color:#ddd;line-height:1.75}code,pre{font-family:"Courier New",monospace}pre{overflow:auto;background:#050505;border:1px solid #183b4d;padding:18px;color:#9ff}.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.evidence img{width:100%;border:1px solid #155e75;border-radius:8px}.note{color:var(--yellow)}.timeline{border-left:2px solid #155e75;padding-left:20px}.menu-btn{position:fixed;top:22px;right:24px;width:34px;height:26px;display:none;flex-direction:column;justify-content:space-between;cursor:pointer;z-index:1001}.menu-btn span{height:3px;background:var(--theme)}.menu-overlay{position:fixed;inset:0;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.4s;z-index:1000}.menu-overlay.active{opacity:1;visibility:visible}.menu-nav a{display:block;font-size:2rem;margin:18px 0;color:var(--theme);text-align:center}@media(min-width:768px){.navbar{display:block}}@media(max-width:767px){.menu-btn{display:flex}.page{padding:100px 5% 60px}.hero h1{font-size:1.7rem}}
-</style></head><body><div class="logo">Balaji Sangana</div><nav class="navbar"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../education.html">Education</a><a href="../experience.html">Experience</a><a href="../projects.html">Projects</a><a href="../research.html">Security Research</a><a href="../skills.html">Skills</a><a href="../resume.html">Resume</a><a href="../contact.html">Contact</a></nav><div class="menu-btn" id="menuBtn"><span></span><span></span><span></span></div><div class="menu-overlay" id="menuOverlay"><div class="menu-nav"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../education.html">Education</a><a href="../experience.html">Experience</a><a href="../projects.html">Projects</a><a href="../research.html">Security Research</a><a href="../skills.html">Skills</a><a href="../resume.html">Resume</a><a href="../contact.html">Contact</a></div></div><main class="page"><a class="back" href="../research.html">← Back to Security Research</a><div class="hero"><h1>Improper Session Invalidation After Logout</h1><div class="meta"><span class="badge">CodeTantra</span><span class="badge">CWE-613</span><span class="badge status">REPORTED</span></div></div><section><h2>Finding</h2><p>A previously issued authenticated session cookie remained valid after logout. The issue was reproduced by capturing the session in one browser, logging out, then restoring the session in another browser.</p><h2>Impact</h2><p>An attacker who obtains a valid session before logout could potentially continue accessing the account after the victim believes the session has been terminated.</p><h2>Testing</h2><p>Testing was limited to an account controlled by the researcher. No third-party accounts or data were accessed.</p></section><section><h2>Evidence</h2><p>The original report included a screen recording demonstrating session reuse. Public evidence is intended to use sanitized frames only; credentials and session identifiers are excluded.</p><div class="evidence"><div><img src="../assets/research/codetantra/flow.svg" alt="Sanitized CodeTantra session invalidation evidence"></div></div></section><section><h2>Disclosure Timeline</h2><div class="timeline"><p><strong>26 Jun</strong> — Report submitted to CERT-In.</p><p><strong>27 Jun</strong> — Follow-up supplied for verification.</p></div></section></main><script>const b=document.getElementById("menuBtn"),m=document.getElementById("menuOverlay");b.onclick=()=>{b.classList.toggle("active");m.classList.toggle("active")}</script><script src="../assets/js/portfolio-assistant.js"></script>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070c11">
+  <meta name="google-site-verification" content="w-fnwPmO5xiR2Ueh6EM3fcu9CbaJjH6I3NecQNsh7IU">
+  <title>Incomplete session invalidation at CodeTantra | Balaji Sangana</title>
+  <meta name="description" content="CodeTantra security research by Balaji Sangana. Session management · Reported.">
+  <link rel="canonical" href="https://balaji-sangana.is-a.dev/research/codetantra-session-management.html">
+  <meta property="og:title" content="Incomplete session invalidation at CodeTantra | Balaji Sangana">
+  <meta property="og:description" content="CodeTantra security research by Balaji Sangana. Session management · Reported.">
+  <meta property="og:image" content="https://balaji-sangana.is-a.dev/assets/night.webp">
+  <meta property="og:url" content="https://balaji-sangana.is-a.dev/research/codetantra-session-management.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/geist/files/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/js/site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="container bar">
+    <a class="brand" href="../index.html" aria-label="Balaji Sangana home">Balaji Sangana</a>
+    <nav aria-label="Main" id="nav">
+      <a href="../index.html">Home</a>
+<a aria-current="page" href="../research.html">Research</a>
+<a href="../index.html#open-source">Open source</a>
+<a href="../projects.html">Projects</a>
+<a href="../experience.html">Experience</a>
+<a href="../about.html">About</a>
+      <div class="more"><a href="../skills.html">Skills</a>
+<a href="../education.html">Education</a>
+<a href="../resume.html">Résumé</a>
+<a href="../contact.html">Contact</a></div>
+    </nav>
+    <div class="tools">
+      <button class="icon-button" data-find aria-label="Search portfolio" aria-haspopup="dialog" title="Search (Ctrl+K)" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg></button>
+      <a class="btn primary" href="../contact.html">Get in touch <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></a>
+      <button class="icon-button menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="container inner">
+
+<article class="reading">
+  <a href="../research.html" class="text-link back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> All research</a>
+  <div class="article-head">
+    <span class="eyebrow">CodeTantra</span>
+    <h1>Incomplete session invalidation at CodeTantra</h1><div class="meta"><span class="badge">CWE-613</span><span class="badge status">REPORTED</span></div>
+
+  </div>
+  <div class="article-grid">
+    <aside><nav aria-label="On this page"><strong>On this page</strong><a href="#part-0">Finding</a>
+<a href="#part-1">Impact</a>
+<a href="#part-2">Testing</a>
+<a href="#part-3">Evidence</a>
+<a href="#part-4">Disclosure Timeline</a></nav></aside>
+    <div class="copy">
+    <section><h2 id="part-0">Finding</h2><p>A previously issued authenticated session cookie remained valid after logout. The issue was reproduced by capturing the session in one browser, logging out, then restoring the session in another browser.</p><h2 id="part-1">Impact</h2><p>An attacker who obtains a valid session before logout could potentially continue accessing the account after the victim believes the session has been terminated.</p><h2 id="part-2">Testing</h2><p>Testing was limited to an account controlled by the researcher. No third-party accounts or data were accessed.</p></section>
+<section><h2 id="part-3">Evidence</h2><p>The original report included a screen recording demonstrating session reuse. Public evidence is intended to use sanitized frames only; credentials and session identifiers are excluded.</p><div class="evidence"><div><img src="../assets/research/codetantra/flow.svg" alt="Sanitized CodeTantra session invalidation evidence"></div></div></section>
+<section><h2 id="part-4">Disclosure Timeline</h2><div class="timeline"><p><strong>26 Jun</strong> — Report submitted to CERT-In.</p><p><strong>27 Jun</strong> — Follow-up supplied for verification.</p></div></section>
+
+    </div>
+  </div>
+  <nav class="pager" aria-label="Other case studies">
+    <a href="zepto-session-management.html"><span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg> Previous</span>Zepto</a>
+    <a href="graphy-session-management.html"><span>Next <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>Graphy</a>
+  </nav>
+</article>
+</div>
+</main>
+<section class="closing"><div class="container">
+    <div><h2>Let’s talk security<em>.</em></h2><p>Have a project in mind or a question about my research?</p></div>
+    <a class="btn primary" href="../contact.html">Get in touch <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></a></div></section>
+<footer class="container">
+  <div class="footer-top"><a class="brand" href="../index.html" aria-label="Balaji Sangana home">Balaji Sangana</a>
+    <nav aria-label="Footer"><a href="../skills.html">Skills</a>
+<a href="../education.html">Education</a>
+<a href="../resume.html">Résumé</a>
+<a href="../contact.html">Contact</a></nav>
+    <div class="social"><a aria-label="GitHub" title="GitHub" href="https://github.com/balaji-sangana"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.15c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.16c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a><a aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/balaji-sangana"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M20.45 2H3.55C2.7 2 2 2.7 2 3.55v16.9C2 21.3 2.7 22 3.55 22h16.9c.86 0 1.55-.7 1.55-1.55V3.55C22 2.7 21.31 2 20.45 2ZM8 19H5V9h3ZM6.5 7.65a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6ZM19 19h-3v-5c0-1.3-.16-2.51-1.72-2.51-1.68 0-1.95 1.3-1.95 2.43V19h-3V9h2.88v1.35h.04c.4-.78 1.4-1.6 2.92-1.6 3.12 0 3.83 1.88 3.83 4.57Z"/></svg></a><a aria-label="X" title="X" href="https://x.com/mr__peace_"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M2 2h6.1l5.3 7.1 6.2-7.1H22l-7.5 8.6L22.7 22h-6.2l-5.8-7.8L3.9 22H1.5l8.1-9.2Zm3.5 1.8L17.4 20.2h1.9L7.2 3.8Z"/></svg></a><a aria-label="Email" title="Email" href="mailto:balajisangana731@gmail.com"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 6l9 7q1 1 2 0l9-7"/></svg></a></div>
+  </div>
+  <div class="footer-bottom"><span>© Balaji Sangana</span>
+    <button data-find hidden aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H9l-6 3V6a3 3 0 0 1 2-3ZM7 9h10M7 13h6"/></svg> Portfolio assistant</button>
+    <a href="#top">Back to top <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a>
+  </div>
+</footer>
+<dialog id="finder" aria-label="Portfolio search and assistant">
+  <div class="find-field"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><input autofocus type="search" aria-label="Search or ask about Balaji" placeholder="Search or ask about Balaji…" autocomplete="off">
+    <button class="icon-button" aria-label="Close search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="answers" aria-live="polite"></div>
+  <div class="hint">Try “What are Balaji’s skills?” <kbd>Esc</kbd></div>
+</dialog>
+</body>
+</html>

@@ -1,6 +1,187 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Security Research | Balaji Sangana</title><style>
-:root{--bg:#0a0a0a;--card:#071c33;--card2:#0a2540;--text:#fff;--muted:#c7c7c7;--theme:#00ffff;--green:#22c55e;--yellow:#facc15}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Courier New",monospace}a{text-decoration:none;color:inherit}.logo{position:fixed;top:18px;left:26px;color:var(--theme);font-size:1.4rem;font-weight:600;z-index:1002}.navbar{position:fixed;top:0;right:0;padding:20px 30px;display:none;z-index:1000}.navbar a{margin-left:15px;position:relative}.navbar a:after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--theme);transition:.3s}.navbar a:hover:after{width:100%}.menu-btn{position:fixed;top:22px;right:24px;width:34px;height:26px;display:none;flex-direction:column;justify-content:space-between;cursor:pointer;z-index:1001}.menu-btn span{height:3px;background:var(--theme)}.menu-overlay{position:fixed;inset:0;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.4s;z-index:1000}.menu-overlay.active{opacity:1;visibility:visible}.menu-nav a{display:block;font-size:2rem;margin:18px 0;color:var(--theme);text-align:center}.page{padding:120px 8% 80px;max-width:1250px;margin:auto}.heading h1{color:var(--theme);font-size:2.6rem;margin:0 0 12px}.heading p{color:#ccc;line-height:1.7;max-width:850px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin:35px 0}.stat{background:linear-gradient(90deg,var(--card),var(--card2));padding:22px;border-radius:10px;border-left:3px solid var(--theme)}.stat b{display:block;color:var(--theme);font-size:1.7rem}.stat span{color:#ccc;font-size:.85rem}.notice{border:1px solid #155e75;background:#061521;padding:24px;border-radius:10px;margin:30px 0 45px}.notice h2{color:var(--yellow);font-size:1.15rem}.notice p{color:#ddd;line-height:1.7}.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.filter{border:1px solid #155e75;padding:7px 11px;border-radius:20px;color:#9ff;font-size:.75rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}.card{background:linear-gradient(90deg,var(--card),var(--card2));padding:24px;border-radius:12px;border-left:4px solid var(--theme);display:flex;flex-direction:column;min-height:205px}.card h2{color:var(--theme);font-size:1.15rem;margin:0 0 12px}.vendor{color:#ddd;font-size:.9rem}.tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.tag{font-size:.7rem;color:#9ff;border:1px solid #155e75;padding:4px 7px;border-radius:12px}.status{color:var(--green);border-color:var(--green)}.card p{color:#ccc;line-height:1.6;font-size:.88rem}.read{margin-top:auto;color:var(--theme);font-size:.85rem}.pending{margin-top:55px}.pending h2{color:var(--theme)}.pending-card{background:linear-gradient(90deg,#101b22,#07131b);padding:25px;border-radius:10px;border:1px dashed #155e75}.pending-card strong{color:var(--yellow)}@media(min-width:768px){.navbar{display:block}}@media(max-width:767px){.menu-btn{display:flex}.page{padding:100px 5% 60px}}
-</style></head><body><div class="logo">Balaji Sangana</div><nav class="navbar"><a href="index.html">Home</a><a href="about.html">About</a><a href="education.html">Education</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="research.html">Security Research</a><a href="skills.html">Skills</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav><div class="menu-btn" id="menuBtn"><span></span><span></span><span></span></div><div class="menu-overlay" id="menuOverlay"><div class="menu-nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="education.html">Education</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="research.html">Security Research</a><a href="skills.html">Skills</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></div></div><main class="page"><div class="heading"><h1>SECURITY RESEARCH & RESPONSIBLE DISCLOSURE</h1><p>A collection of security research, vulnerability assessments, and responsible disclosures conducted on systems and applications. Technical evidence is sanitized before publication.</p></div><div class="stats"><div class="stat"><b>10</b><span>Completed disclosures documented</span></div><div class="stat"><b>6+</b><span>Additional vulnerabilities under coordinated disclosure</span></div><div class="stat"><b>02</b><span>Confirmed vendor fixes documented</span></div></div><div class="notice"><h2>Responsible Disclosure Status</h2><p>Additional security findings are currently undergoing coordinated disclosure, verification, and remediation. Details will be published only after the relevant disclosure process is complete.</p></div><div class="notice"><h2>Evidence Archive</h2><p>Case studies can include sanitized screenshots, PoC recordings, vendor responses, and disclosure timelines. Secrets such as passwords, JWTs, cookies, OTPs, API keys, and private account data are never intentionally published.</p></div><div class="filters"><span class="filter">WEB</span><span class="filter">API</span><span class="filter">SESSION MANAGEMENT</span><span class="filter">XSS</span><span class="filter">SQL INJECTION</span><span class="filter">AUTHENTICATION</span></div><div class="grid">
-<a class="card" href="research/bis-html-injection.html"><h2>HTML Injection Vulnerability</h2><div class="vendor">BIS</div><div class="tags"><span class="tag">HTML INJECTION</span><span class="tag status">REPORTED</span></div><p>Responsible disclosure concerning an HTML injection issue.</p><span class="read">READ CASE STUDY →</span></a><a class="card" href="research/ppac-reflected-xss.html"><h2>XSS Injection Vulnerability</h2><div class="vendor">PPAC</div><div class="tags"><span class="tag">XSS</span><span class="tag status">ACKNOWLEDGED</span></div><p>Responsible disclosure concerning an XSS injection issue.</p><span class="read">READ CASE STUDY →</span></a><a class="card" href="research/ibef-reflected-xss.html"><h2>XSS Injection Vulnerability</h2><div class="vendor">IBEF</div><div class="tags"><span class="tag">XSS</span><span class="tag status">ACKNOWLEDGED</span></div><p>Responsible disclosure concerning an XSS injection issue.</p><span class="read">READ CASE STUDY →</span></a><a class="card" href="research/adidas-session-management.html"><h2>Session Remains Valid After Logout</h2><div class="vendor">adidas</div><div class="tags"><span class="tag">SESSION MANAGEMENT</span><span class="tag status">ACKNOWLEDGED</span></div><p>The adidas security team confirmed the issue was known and under remediation.</p><span class="read">READ CASE STUDY →</span></a><a class="card" href="research/zepto-session-management.html"><h2>Session Remains Valid After Logout</h2><div class="vendor">Zepto</div><div class="tags"><span class="tag">SESSION MANAGEMENT</span><span class="tag status">DUPLICATE</span></div><p>Zepto confirmed the issue was already known and under internal tracking.</p><span class="read">READ CASE STUDY →</span></a><a class="card" href="research/graphy-session-management.html"><h2>Session Remains Valid After Logout</h2><div class="vendor">Graphy</div><div class="tags"><span class="tag">SESSION MANAGEMENT</span><span class="tag status">REMEDIATION</span></div><p>Graphy escalated the matter to the concerned team for investigation and resolution.</p><span class="read">READ CASE STUDY →</span></a><a class="card" href="research/codetantra-session-management.html"><h2>Improper Session Invalidation After Logout</h2><div class="vendor">CodeTantra</div><div class="tags"><span class="tag">CWE-613</span><span class="tag status">REPORTED</span></div><p>Authenticated session remained valid after logout during controlled testing.</p><span class="read">READ CASE STUDY →</span></a><a class="card" href="research/ttd-sqli.html"><h2>SQL Injection</h2><div class="vendor">Tirumala Tirupati Devasthanams</div><div class="tags"><span class="tag">SQL INJECTION</span><span class="tag status">REPORTED</span></div><p>SQL injection was verified against the documented TTD application endpoint.</p><span class="read">READ CASE STUDY →</span></a><a class="card" href="research/w3c-session-management.html"><h2>Session Remains Valid After Logout</h2><div class="vendor">W3C</div><div class="tags"><span class="tag">SESSION MANAGEMENT</span><span class="tag status">FIXED</span></div><p>W3C reproduced the issue and confirmed that it was fixed.</p><span class="read">READ CASE STUDY →</span></a><a class="card" href="research/certping-jwt.html"><h2>JWT Remains Valid After Logout</h2><div class="vendor">CertPing</div><div class="tags"><span class="tag">JWT / API</span><span class="tag status">FIXED</span></div><p>CertPing confirmed the issue and deployed real-time access-token invalidation.</p><span class="read">READ CASE STUDY →</span></a></div><div class="pending"><h2>ONGOING RESEARCH</h2><div class="pending-card"><strong>6+ vulnerabilities</strong><p>are currently in responsible disclosure / remediation processes. Public technical details will be added after coordination is complete.</p></div></div></main><script>const b=document.getElementById("menuBtn"),m=document.getElementById("menuOverlay");b.onclick=()=>{b.classList.toggle("active");m.classList.toggle("active")}</script><script src="assets/js/portfolio-assistant.js"></script>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070c11">
+  <meta name="google-site-verification" content="w-fnwPmO5xiR2Ueh6EM3fcu9CbaJjH6I3NecQNsh7IU">
+  <title>Security research | Balaji Sangana</title>
+  <meta name="description" content="Search security research case studies by organization, disclosure status and topic.">
+  <link rel="canonical" href="https://balaji-sangana.is-a.dev/research.html">
+  <meta property="og:title" content="Security research | Balaji Sangana">
+  <meta property="og:description" content="Search security research case studies by organization, disclosure status and topic.">
+  <meta property="og:image" content="https://balaji-sangana.is-a.dev/assets/night.webp">
+  <meta property="og:url" content="https://balaji-sangana.is-a.dev/research.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/geist/files/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="container bar">
+    <a class="brand" href="index.html" aria-label="Balaji Sangana home">Balaji Sangana</a>
+    <nav aria-label="Main" id="nav">
+      <a href="index.html">Home</a>
+<a aria-current="page" href="research.html">Research</a>
+<a href="index.html#open-source">Open source</a>
+<a href="projects.html">Projects</a>
+<a href="experience.html">Experience</a>
+<a href="about.html">About</a>
+      <div class="more"><a href="skills.html">Skills</a>
+<a href="education.html">Education</a>
+<a href="resume.html">Résumé</a>
+<a href="contact.html">Contact</a></div>
+    </nav>
+    <div class="tools">
+      <button class="icon-button" data-find aria-label="Search portfolio" aria-haspopup="dialog" title="Search (Ctrl+K)" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg></button>
+      <a class="btn primary" href="contact.html">Get in touch <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></a>
+      <button class="icon-button menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="container inner">
+<div class="intro"><span class="eyebrow">Responsible disclosure</span><h1>Security research<em>.</em></h1><p>Explore my findings, disclosure timelines and vendor responses. High severity reflects my assessment of the potential impact.</p></div>
+<div class="research-update">
+  <strong>Research in progress</strong>
+  <p>I’m investigating a few more potential vulnerabilities. I’ll share details after validation and responsible disclosure.</p>
+</div>
+<div class="filters" hidden>
+  <div class="choices" role="group" aria-label="Research topic">
+    <button aria-pressed="true" data-topic="All">All topics</button>
+    <button aria-pressed="false" data-topic="High">High severity</button>
+    <button aria-pressed="false" data-topic="Accounts">Accounts</button>
+    <button aria-pressed="false" data-topic="Sessions">Sessions</button>
+    <button aria-pressed="false" data-topic="Injection">Injection</button>
+    <button aria-pressed="false" data-topic="Payments">Payments</button>
+    <button aria-pressed="false" data-topic="CSRF">CSRF</button>
+    <button aria-pressed="false" data-topic="API">API security</button>
+  </div>
+  <label class="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><input type="search" aria-label="Search case studies" placeholder="Search case studies…"></label>
+</div>
+<h2 class="count" aria-live="polite">13 case studies</h2>
+<div class="cards archive">
+<a class="study green" href="research/ttd-sqli.html" data-group="Injection" data-severity="High" data-org="Tirumala Tirupati Devasthanams">
+  <div class="details">
+    <span class="severity" title="Researcher rating by Balaji Sangana">High severity</span>
+    <div class="overline">SQL injection</div>
+    <h3>SQL injection in the TTD web application</h3>
+    <div class="byline"><strong>TTD</strong><span class="status">Reported</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a><a class="study purple" href="research/ppac-reflected-xss.html" data-group="Injection" data-severity="High" data-org="PPAC">
+  <div class="details">
+    <span class="severity" title="Researcher rating by Balaji Sangana">High severity</span>
+    <div class="overline">Cross-site scripting</div>
+    <h3>Reflected XSS in a public portal</h3>
+    <div class="byline"><strong>PPAC</strong><span class="status">Acknowledged</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a><a class="study blue" href="research/certping-jwt.html" data-group="API" data-severity="High" data-org="CertPing">
+  <div class="details">
+    <span class="severity" title="Researcher rating by Balaji Sangana">High severity</span>
+    <div class="overline">API security</div>
+    <h3>JWT remained valid after logout</h3>
+    <div class="byline"><strong>CertPing</strong><span class="status">Fixed</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a><a class="study purple" href="research/ibef-reflected-xss.html" data-group="Injection" data-severity="High" data-org="IBEF">
+  <div class="details">
+    <span class="severity" title="Researcher rating by Balaji Sangana">High severity</span>
+    <div class="overline">Cross-site scripting</div>
+    <h3>Reflected XSS in a web application</h3>
+    <div class="byline"><strong>IBEF</strong><span class="status">Acknowledged</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
+<a class="study" href="research/qwikbus-account-security.html" data-group="Accounts" data-org="QwikBus" data-keywords="registration account recovery authentication one-time passwords vendor confirmed">
+  <div class="details">
+    <div class="overline">Account security</div>
+    <h3>Password resets and OTP verification</h3>
+    <div class="byline"><strong>QwikBus</strong><span class="status">Fixed</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
+<a class="study blue" href="research/savetrip-payment-validation.html" data-group="Payments" data-org="SaveTrip" data-keywords="payment validation booking travel retest">
+  <div class="details">
+    <div class="overline">Payment security</div>
+    <h3>Payment validation in the booking process</h3>
+    <div class="byline"><strong>SaveTrip</strong><span class="status">Confirmed</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
+<a class="study purple" href="research/cvcorp-student-portal.html" data-group="CSRF" data-org="CVCorp" data-keywords="cross-site request forgery CSRF cross-origin student portal education">
+  <div class="details">
+    <div class="overline">Request security</div>
+    <h3>CSRF protection in the CVCorp student portal</h3>
+    <div class="byline"><strong>CVCorp</strong><span class="status">Fixed</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
+<a class="study green" href="research/w3c-session-management.html" data-group="Sessions" data-severity="" data-org="W3C">
+  <div class="details">
+
+    <div class="overline">Session management</div>
+    <h3>W3C sessions remained valid after logout</h3>
+    <div class="byline"><strong>W3C</strong><span class="status">Fixed</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a><a class="study green" href="research/adidas-session-management.html" data-group="Sessions" data-severity="" data-org="adidas">
+  <div class="details">
+
+    <div class="overline">Session management</div>
+    <h3>Signing out of adidas left the session active</h3>
+    <div class="byline"><strong>adidas</strong><span class="status">Acknowledged</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a><a class="study purple" href="research/bis-html-injection.html" data-group="Injection" data-severity="" data-org="BIS">
+  <div class="details">
+
+    <div class="overline">HTML injection</div>
+    <h3>HTML injection in a web application</h3>
+    <div class="byline"><strong>BIS</strong><span class="status">Reported</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a><a class="study green" href="research/zepto-session-management.html" data-group="Sessions" data-severity="" data-org="Zepto">
+  <div class="details">
+
+    <div class="overline">Session management</div>
+    <h3>Zepto account access persisted after sign-out</h3>
+    <div class="byline"><strong>Zepto</strong><span class="status">Duplicate</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a><a class="study green" href="research/codetantra-session-management.html" data-group="Sessions" data-severity="" data-org="CodeTantra">
+  <div class="details">
+
+    <div class="overline">Session management</div>
+    <h3>Incomplete session invalidation at CodeTantra</h3>
+    <div class="byline"><strong>CodeTantra</strong><span class="status">Reported</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a><a class="study green" href="research/graphy-session-management.html" data-group="Sessions" data-severity="" data-org="Graphy">
+  <div class="details">
+
+    <div class="overline">Session management</div>
+    <h3>Graphy logout failed to end the session</h3>
+    <div class="byline"><strong>Graphy</strong><span class="status">Remediation</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
+</div>
+<div class="empty panel" hidden><h3>No matching case studies</h3><p>Try another organization or topic.</p><button class="btn outline">Clear filters</button></div>
+</div>
+</main>
+<section class="closing"><div class="container">
+    <div><h2>Let’s talk security<em>.</em></h2><p>Have a project in mind or a question about my research?</p></div>
+    <a class="btn primary" href="contact.html">Get in touch <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></a></div></section>
+<footer class="container">
+  <div class="footer-top"><a class="brand" href="index.html" aria-label="Balaji Sangana home">Balaji Sangana</a>
+    <nav aria-label="Footer"><a href="skills.html">Skills</a>
+<a href="education.html">Education</a>
+<a href="resume.html">Résumé</a>
+<a href="contact.html">Contact</a></nav>
+    <div class="social"><a aria-label="GitHub" title="GitHub" href="https://github.com/balaji-sangana"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.15c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.16c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a><a aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/balaji-sangana"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M20.45 2H3.55C2.7 2 2 2.7 2 3.55v16.9C2 21.3 2.7 22 3.55 22h16.9c.86 0 1.55-.7 1.55-1.55V3.55C22 2.7 21.31 2 20.45 2ZM8 19H5V9h3ZM6.5 7.65a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6ZM19 19h-3v-5c0-1.3-.16-2.51-1.72-2.51-1.68 0-1.95 1.3-1.95 2.43V19h-3V9h2.88v1.35h.04c.4-.78 1.4-1.6 2.92-1.6 3.12 0 3.83 1.88 3.83 4.57Z"/></svg></a><a aria-label="X" title="X" href="https://x.com/mr__peace_"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M2 2h6.1l5.3 7.1 6.2-7.1H22l-7.5 8.6L22.7 22h-6.2l-5.8-7.8L3.9 22H1.5l8.1-9.2Zm3.5 1.8L17.4 20.2h1.9L7.2 3.8Z"/></svg></a><a aria-label="Email" title="Email" href="mailto:balajisangana731@gmail.com"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 6l9 7q1 1 2 0l9-7"/></svg></a></div>
+  </div>
+  <div class="footer-bottom"><span>© Balaji Sangana</span>
+    <button data-find hidden aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H9l-6 3V6a3 3 0 0 1 2-3ZM7 9h10M7 13h6"/></svg> Portfolio assistant</button>
+    <a href="#top">Back to top <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a>
+  </div>
+</footer>
+<dialog id="finder" aria-label="Portfolio search and assistant">
+  <div class="find-field"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><input autofocus type="search" aria-label="Search or ask about Balaji" placeholder="Search or ask about Balaji…" autocomplete="off">
+    <button class="icon-button" aria-label="Close search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="answers" aria-live="polite"></div>
+  <div class="hint">Try “What are Balaji’s skills?” <kbd>Esc</kbd></div>
+</dialog>
+</body>
+</html>
