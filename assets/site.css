@@ -157,6 +157,35 @@ em {font-style:normal; color:var(--mint)}
 .source-kind svg:last-child {margin-left:auto}
 .about p a {color:var(--mint); text-decoration:underline; text-underline-offset:3px}
 
+/* Featured disclosure */
+.spotlight {
+  margin-top:22px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 35%;
+  align-items:center;
+  background:linear-gradient(105deg,#0d151e 40%,#0b2428);
+}
+.spotlight .details {padding:30px}
+.spotlight h3 {font-size:clamp(23px,2.2vw,31px); margin:7px 0 10px}
+.spotlight p {max-width:61ch; line-height:1.6}
+.spotlight .text-link {margin-top:18px}
+.spotlight img {width:100%; height:auto; display:block}
+.spotlight:hover .text-link svg {transform:translateX(4px)}
+.research-update {display:flex; align-items:baseline; gap:18px; margin-top:24px}
+.research-update strong {color:var(--mint); font-weight:550; white-space:nowrap; font-size:15px}
+.research-update strong::before {content:""; display:inline-block; width:7px; height:7px; margin:0 10px 2px 3px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px #48edce16}
+.research-update p {font-size:15px; line-height:1.6}
+.inner .research-update {margin:-10px 0 28px}
+@media(max-width:940px) {
+  .research-update {display:grid; gap:6px}
+  .spotlight .details {padding:22px}
+}
+@media(max-width:760px) {
+  .spotlight {display:flex; flex-direction:column-reverse; align-items:stretch; background:linear-gradient(0deg,#0d151e 50%,#0b2428)}
+  .spotlight img {height:145px; object-fit:contain; border-bottom:1px solid var(--line)}
+  .spotlight p {font-size:15px}
+}
+
 /* Interior pages */
 .inner {padding-block:clamp(46px,5vw,78px) 94px; min-height:65vh}
 main:has(.inner) {background:radial-gradient(ellipse 65% 360px at 10% 0%,#0a353746,transparent)}
@@ -341,9 +370,9 @@ kbd {padding:1px 5px; border:1px solid var(--line); border-radius:4px}
   .contributions .heading {align-items:start; flex-direction:column}
   .hero .container {min-height:auto; padding-block:0 24px; margin-top:clamp(-74px,-12vw,-40px)}
   .hero-copy {width:100%}
-  .scene {position:relative; width:100%; height:clamp(215px,60vw,348px)}
-  .scene img {object-position:50% 50%}
-  .scene::after {background:linear-gradient(0deg,var(--bg) 2%,#070c11d4 12%,transparent 45%),linear-gradient(90deg,#070c1126,transparent)}
+  .scene {position:relative; width:100%; margin-top:clamp(12px,4vw,20px); height:clamp(215px,60vw,348px)}
+  .scene img {object-position:50% 32%}
+  .scene::after {background:linear-gradient(0deg,var(--bg) 2%,#070c11d4 12%,transparent 45%,transparent 90%,var(--bg)),linear-gradient(90deg,#070c1126,transparent)}
   .hero h1 {font-size:clamp(38px,11.35vw,70px)}
   .hero h2 {font-size:clamp(25px,6.85vw,39px); margin:8px 0 16px}
   .hello {font-size:15px; margin-bottom:10px}
@@ -408,7 +437,6 @@ kbd {padding:1px 5px; border:1px solid var(--line); border-radius:4px}
   .heading a svg {width:16px}
   .choices {display:grid; width:100%; grid-template-columns:1fr 1fr}
   .choices button {justify-content:center}
-  .choices button:first-child {grid-column:1/-1}
   .intro h1 {font-size:38px}
 }
 @media(max-width:375px) {

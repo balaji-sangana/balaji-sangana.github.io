@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#070c11">
   <meta name="google-site-verification" content="w-fnwPmO5xiR2Ueh6EM3fcu9CbaJjH6I3NecQNsh7IU">
   <title>Security research | Balaji Sangana</title>
-  <meta name="description" content="Search ten security research case studies by organization, disclosure status and topic.">
+  <meta name="description" content="Search security research case studies by organization, disclosure status and topic.">
   <link rel="canonical" href="https://balaji-sangana.is-a.dev/research.html">
   <meta property="og:title" content="Security research | Balaji Sangana">
-  <meta property="og:description" content="Search ten security research case studies by organization, disclosure status and topic.">
+  <meta property="og:description" content="Search security research case studies by organization, disclosure status and topic.">
   <meta property="og:image" content="https://balaji-sangana.is-a.dev/assets/night.webp">
   <meta property="og:url" content="https://balaji-sangana.is-a.dev/research.html">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -44,17 +44,22 @@
 <main id="main">
 <div class="container inner">
 <div class="intro"><span class="eyebrow">Responsible disclosure</span><h1>Security research<em>.</em></h1><p>Explore my findings, disclosure timelines and vendor responses. High severity reflects my assessment of the potential impact.</p></div>
+<div class="research-update">
+  <strong>Research in progress</strong>
+  <p>I’m investigating a few more potential vulnerabilities. I’ll share details after validation and responsible disclosure.</p>
+</div>
 <div class="filters" hidden>
   <div class="choices" role="group" aria-label="Research topic">
     <button aria-pressed="true" data-topic="All">All topics</button>
     <button aria-pressed="false" data-topic="High">High severity</button>
+    <button aria-pressed="false" data-topic="Accounts">Accounts</button>
     <button aria-pressed="false" data-topic="Sessions">Sessions</button>
     <button aria-pressed="false" data-topic="Injection">Injection</button>
     <button aria-pressed="false" data-topic="API">API security</button>
   </div>
   <label class="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><input type="search" aria-label="Search case studies" placeholder="Search case studies…"></label>
 </div>
-<h2 class="count" aria-live="polite">10 case studies</h2>
+<h2 class="count" aria-live="polite">11 case studies</h2>
 <div class="cards archive">
 <a class="study green" href="research/ttd-sqli.html" data-group="Injection" data-severity="High" data-org="Tirumala Tirupati Devasthanams">
   <div class="details">
@@ -84,7 +89,15 @@
     <h3>Reflected XSS in a web application</h3>
     <div class="byline"><strong>IBEF</strong><span class="status">Acknowledged</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
   </div>
-</a><a class="study green" href="research/w3c-session-management.html" data-group="Sessions" data-severity="" data-org="W3C">
+</a>
+<a class="study" href="research/qwikbus-account-security.html" data-group="Accounts" data-org="QwikBus" data-keywords="registration account recovery authentication one-time passwords vendor confirmed">
+  <div class="details">
+    <div class="overline">Account security</div>
+    <h3>Password resets and OTP verification</h3>
+    <div class="byline"><strong>QwikBus</strong><span class="status">Fixed</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
+<a class="study green" href="research/w3c-session-management.html" data-group="Sessions" data-severity="" data-org="W3C">
   <div class="details">
 
     <div class="overline">Session management</div>

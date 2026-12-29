@@ -3,8 +3,14 @@ const entries = [
   [
     "Research",
     "research.html",
-    "Read 10 case studies on web and API security, including session management and injection.",
+    "Read 11 case studies on web and API security, including session management and injection.",
     "research vulnerabilities reports findings case studies"
+  ],
+  [
+    "QwikBus · Account security",
+    "research/qwikbus-account-security.html",
+    "Password resets and OTP verification · Three findings resolved according to QwikBus.",
+    "qwikbus password otp registration account recovery authentication"
   ],
   [
     "Open-source contributions",
@@ -277,7 +283,7 @@ if ($('.filters')) {
     let count = 0;
     for (const button of choices) button.setAttribute('aria-pressed', String(selected === button));
     for (const study of studies) {
-      const content = normalize(study.dataset.org + " " + study.textContent + ' ' + study.getAttribute('href'));
+      const content = normalize((study.dataset.keywords || '') + ' ' + study.dataset.org + " " + study.textContent + ' ' + study.getAttribute('href'));
       const matches = topic === 'All' || topic === study.dataset.group || topic === study.dataset.severity;
       study.hidden = !matches ||
         !normalize(text).split(/\s+/).every(term => content.includes(term));
