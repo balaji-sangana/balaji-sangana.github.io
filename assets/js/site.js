@@ -3,7 +3,7 @@ const entries = [
   [
     "Research",
     "research.html",
-    "Read 13 case studies on accounts, payments, session management, web security and APIs.",
+    "Explore 5 GitHub advisories and 13 case studies on application and system security.",
     "research vulnerabilities reports findings case studies"
   ],
   [
@@ -21,8 +21,14 @@ const entries = [
   [
     "High-severity findings",
     "research.html?topic=High",
-    "SQL injection, XSS and JWT findings rated high severity by Balaji.",
+    "Two GitHub advisories and four case studies covering path traversal, SQL injection, XSS and JWTs.",
     "severity high ratings sql xss jwt"
+  ],
+  [
+    "GitHub security advisories",
+    "research.html?topic=Advisories",
+    "Five advisories in silent, asar-rs and RAR · Four reporter credits and one analyst credit.",
+    "github ghsa advisories advisory disclosure open source vulnerabilities"
   ],
   [
     "Projects",
@@ -149,6 +155,36 @@ const entries = [
     "research/graphy-session-management.html",
     "Graphy logout failed to end the session · Remediation",
     "graphy session management"
+  ],
+  [
+    "silent · Path traversal in the static file handler",
+    "https://github.com/silent-rs/silent/security/advisories/GHSA-gfx2-6gm8-r22c",
+    "GHSA-gfx2-6gm8-r22c · High (CVSS 7.5) · Reporter · Fixed in 2.13.0",
+    "silent-rs/silent GHSA-gfx2-6gm8-r22c CWE-22 static file directory traversal arbitrary file read github advisory"
+  ],
+  [
+    "asar-rs · Path traversal during archive reads and writes",
+    "https://github.com/Absolucy/asar-rs/security/advisories/GHSA-8x24-vv43-ggqm",
+    "GHSA-8x24-vv43-ggqm · High (CVSS 7.1) · Reporter · Fixed in 0.3.1",
+    "Absolucy/asar-rs GHSA-8x24-vv43-ggqm CWE-22 path traversal archive extraction write read github advisory"
+  ],
+  [
+    "asar-rs · Archive links could point outside the destination",
+    "https://github.com/Absolucy/asar-rs/security/advisories/GHSA-xwm9-9h77-4frg",
+    "GHSA-xwm9-9h77-4frg · Medium (CVSS 6.3) · Analyst · Fixed in 0.3.1",
+    "Absolucy/asar-rs GHSA-xwm9-9h77-4frg CWE-59 symlink symbolic links link resolution archive extraction github advisory"
+  ],
+  [
+    "silent · Windows path validation bypass in the static file handler",
+    "https://github.com/silent-rs/silent/security/advisories/GHSA-pc5p-3x9h-22p8",
+    "GHSA-pc5p-3x9h-22p8 · Medium (CVSS 5.9) · Reporter · Fixed in 2.16.4",
+    "silent-rs/silent GHSA-pc5p-3x9h-22p8 CWE-22 drive names static file handler path traversal validation github advisory"
+  ],
+  [
+    "RAR · Path traversal during RAR extraction",
+    "https://github.com/Roba1993/RAR/security/advisories/GHSA-rv4j-vgr7-jmgj",
+    "GHSA-rv4j-vgr7-jmgj · Medium (CVSS 5.5) · Reporter · Fixed in 0.6.0",
+    "Roba1993/RAR GHSA-rv4j-vgr7-jmgj CWE-22 archive extraction write github advisory"
   ],
   [
     "Government web security",
@@ -292,17 +328,23 @@ if ($('.filters')) {
   function filter() {
     const topic = selected.dataset.topic;
     const text = query.value.trim();
-    let count = 0;
+    let advisories = 0;
+    let cases = 0;
     for (const button of choices) button.setAttribute('aria-pressed', String(selected === button));
     for (const study of studies) {
       const content = normalize((study.dataset.keywords || '') + ' ' + study.dataset.org + " " + study.textContent + ' ' + study.getAttribute('href'));
       const matches = topic === 'All' || topic === study.dataset.group || topic === study.dataset.severity;
       study.hidden = !matches ||
         !normalize(text).split(/\s+/).every(term => content.includes(term));
-      if (!study.hidden) count++;
+      if (study.hidden) continue;
+      if (study.dataset.group === 'Advisories') advisories++;
+      else cases++;
     }
-    $('.count').textContent = count + (count === 1 ? ' case study' : ' case studies');
-    $('.empty').hidden = count !== 0;
+    const totals = [];
+    if (advisories) totals.push(advisories + (advisories === 1 ? ' GitHub advisory' : ' GitHub advisories'));
+    if (cases) totals.push(cases + (cases === 1 ? ' case study' : ' case studies'));
+    $('.count').textContent = totals.join(' · ') || '0 results';
+    $('.empty').hidden = totals.length > 0;
     if (location.protocol !== 'file:') {
       if (text) url.searchParams.set('q', text);
       else url.searchParams.delete('q');

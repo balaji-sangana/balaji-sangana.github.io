@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#070c11">
   <meta name="google-site-verification" content="w-fnwPmO5xiR2Ueh6EM3fcu9CbaJjH6I3NecQNsh7IU">
   <title>Security research | Balaji Sangana</title>
-  <meta name="description" content="Search security research case studies by organization, disclosure status and topic.">
+  <meta name="description" content="Explore Balaji Sangana’s GitHub security advisories and vulnerability case studies. Search by project, advisory ID, severity or topic.">
   <link rel="canonical" href="https://balaji-sangana.is-a.dev/research.html">
   <meta property="og:title" content="Security research | Balaji Sangana">
-  <meta property="og:description" content="Search security research case studies by organization, disclosure status and topic.">
+  <meta property="og:description" content="Explore Balaji Sangana’s GitHub security advisories and vulnerability case studies. Search by project, advisory ID, severity or topic.">
   <meta property="og:image" content="https://balaji-sangana.is-a.dev/assets/night.webp">
   <meta property="og:url" content="https://balaji-sangana.is-a.dev/research.html">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -43,15 +43,13 @@
 </header>
 <main id="main">
 <div class="container inner">
-<div class="intro"><span class="eyebrow">Responsible disclosure</span><h1>Security research<em>.</em></h1><p>Explore my findings, disclosure timelines and vendor responses. High severity reflects my assessment of the potential impact.</p></div>
-<div class="research-update">
-  <strong>Research in progress</strong>
-  <p>I’m investigating a few more potential vulnerabilities. I’ll share details after validation and responsible disclosure.</p>
-</div>
+<div class="intro"><span class="eyebrow">Responsible disclosure</span><h1>Security research<em>.</em></h1><p>Explore my open-source findings and disclosure timelines. GitHub advisories show the published CVSS scores. I rate the severity of my own case studies.</p></div>
 <div class="filters" hidden>
-  <div class="choices" role="group" aria-label="Research topic">
+  <div class="choices" role="group" aria-label="Filter by source, severity or topic">
     <button aria-pressed="true" data-topic="All">All topics</button>
+    <button aria-pressed="false" data-topic="Advisories">GitHub advisories</button>
     <button aria-pressed="false" data-topic="High">High severity</button>
+    <button aria-pressed="false" data-topic="Medium">Medium severity</button>
     <button aria-pressed="false" data-topic="Accounts">Accounts</button>
     <button aria-pressed="false" data-topic="Sessions">Sessions</button>
     <button aria-pressed="false" data-topic="Injection">Injection</button>
@@ -59,10 +57,34 @@
     <button aria-pressed="false" data-topic="CSRF">CSRF</button>
     <button aria-pressed="false" data-topic="API">API security</button>
   </div>
-  <label class="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><input type="search" aria-label="Search case studies" placeholder="Search case studies…"></label>
+  <label class="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><input type="search" aria-label="Search research" placeholder="Search by project, topic or GHSA ID…"></label>
 </div>
-<h2 class="count" aria-live="polite">13 case studies</h2>
+<h2 class="count" aria-live="polite">5 GitHub advisories · 13 case studies</h2>
 <div class="cards archive">
+<a class="study advisory" href="https://github.com/silent-rs/silent/security/advisories/GHSA-gfx2-6gm8-r22c" data-group="Advisories" data-severity="High" data-org="silent-rs/silent" data-keywords="github security advisory advisories open source static file directory traversal arbitrary file read">
+  <div class="details">
+    <div class="advisory-meta">
+      <span class="severity" title="GitHub advisory rating">High · CVSS 7.5</span>
+      <span class="status">Reporter</span>
+    </div>
+    <div class="overline">silent-rs/silent</div>
+    <h3>Path traversal in the static file handler</h3>
+    <div class="advisory-id">GHSA-gfx2-6gm8-r22c · CWE-22</div>
+    <div class="byline"><strong>Fixed in 2.13.0</strong><span>GitHub</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
+<a class="study advisory" href="https://github.com/Absolucy/asar-rs/security/advisories/GHSA-8x24-vv43-ggqm" data-group="Advisories" data-severity="High" data-org="Absolucy/asar-rs" data-keywords="github security advisory advisories open source path traversal archive extraction write read">
+  <div class="details">
+    <div class="advisory-meta">
+      <span class="severity" title="GitHub advisory rating">High · CVSS 7.1</span>
+      <span class="status">Reporter</span>
+    </div>
+    <div class="overline">Absolucy/asar-rs</div>
+    <h3>Path traversal during archive reads and writes</h3>
+    <div class="advisory-id">GHSA-8x24-vv43-ggqm · CWE-22</div>
+    <div class="byline"><strong>Fixed in 0.3.1</strong><span>GitHub</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
 <a class="study green" href="research/ttd-sqli.html" data-group="Injection" data-severity="High" data-org="Tirumala Tirupati Devasthanams">
   <div class="details">
     <span class="severity" title="Researcher rating by Balaji Sangana">High severity</span>
@@ -90,6 +112,42 @@
     <div class="overline">Cross-site scripting</div>
     <h3>Reflected XSS in a web application</h3>
     <div class="byline"><strong>IBEF</strong><span class="status">Acknowledged</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
+<a class="study advisory" href="https://github.com/Absolucy/asar-rs/security/advisories/GHSA-xwm9-9h77-4frg" data-group="Advisories" data-severity="Medium" data-org="Absolucy/asar-rs" data-keywords="github security advisory advisories open source symlink symbolic links link resolution archive extraction">
+  <div class="details">
+    <div class="advisory-meta">
+      <span class="severity" title="GitHub advisory rating">Medium · CVSS 6.3</span>
+      <span class="status">Analyst</span>
+    </div>
+    <div class="overline">Absolucy/asar-rs</div>
+    <h3>Archive links could point outside the destination</h3>
+    <div class="advisory-id">GHSA-xwm9-9h77-4frg · CWE-59</div>
+    <div class="byline"><strong>Fixed in 0.3.1</strong><span>GitHub</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
+<a class="study advisory" href="https://github.com/silent-rs/silent/security/advisories/GHSA-pc5p-3x9h-22p8" data-group="Advisories" data-severity="Medium" data-org="silent-rs/silent" data-keywords="github security advisory advisories open source drive names static file handler path traversal validation">
+  <div class="details">
+    <div class="advisory-meta">
+      <span class="severity" title="GitHub advisory rating">Medium · CVSS 5.9</span>
+      <span class="status">Reporter</span>
+    </div>
+    <div class="overline">silent-rs/silent</div>
+    <h3>Windows path validation bypass in the static file handler</h3>
+    <div class="advisory-id">GHSA-pc5p-3x9h-22p8 · CWE-22</div>
+    <div class="byline"><strong>Fixed in 2.16.4</strong><span>GitHub</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
+  </div>
+</a>
+<a class="study advisory" href="https://github.com/Roba1993/RAR/security/advisories/GHSA-rv4j-vgr7-jmgj" data-group="Advisories" data-severity="Medium" data-org="Roba1993/RAR" data-keywords="github security advisory advisories open source archive extraction write">
+  <div class="details">
+    <div class="advisory-meta">
+      <span class="severity" title="GitHub advisory rating">Medium · CVSS 5.5</span>
+      <span class="status">Reporter</span>
+    </div>
+    <div class="overline">Roba1993/RAR</div>
+    <h3>Path traversal during RAR extraction</h3>
+    <div class="advisory-id">GHSA-rv4j-vgr7-jmgj · CWE-22</div>
+    <div class="byline"><strong>Fixed in 0.6.0</strong><span>GitHub</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></div>
   </div>
 </a>
 <a class="study" href="research/qwikbus-account-security.html" data-group="Accounts" data-org="QwikBus" data-keywords="registration account recovery authentication one-time passwords vendor confirmed">
@@ -157,7 +215,11 @@
   </div>
 </a>
 </div>
-<div class="empty panel" hidden><h3>No matching case studies</h3><p>Try another organization or topic.</p><button class="btn outline">Clear filters</button></div>
+<div class="empty panel" hidden><h3>No matching research</h3><p>Try a different project, topic or advisory ID.</p><button class="btn outline">Clear filters</button></div>
+<div class="research-update">
+  <strong>Research in progress</strong>
+  <p>I’m investigating a few more potential vulnerabilities. I’ll share details after validation and responsible disclosure.</p>
+</div>
 </div>
 </main>
 <section class="closing"><div class="container">

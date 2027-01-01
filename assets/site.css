@@ -136,7 +136,7 @@ em {font-style:normal; color:var(--mint)}
 .shortcuts svg:first-child,.shortcuts a:hover {color:var(--mint)}
 .shortcuts svg:last-child {margin-left:auto; color:var(--sub)}
 
-/* Researcher-assigned severity and open-source work */
+/* Research severity and open-source work */
 .featured .heading {margin-bottom:10px}
 .rating-link,.rating,.severity,.source-kind {display:flex; align-items:center; gap:8px}
 .rating-link {width:fit-content; font-size:15px; color:var(--copy); margin-bottom:25px}
@@ -157,6 +157,43 @@ em {font-style:normal; color:var(--mint)}
 .source-kind svg:last-child {margin-left:auto}
 .about p a {color:var(--mint); text-decoration:underline; text-underline-offset:3px}
 
+/* GitHub advisory highlights */
+.advisory-highlight {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-top:22px;
+  padding:24px 28px;
+  background:linear-gradient(110deg,#10252b,var(--panel) 72%);
+  border:1px solid #254149;
+  border-radius:var(--radius);
+  transition:border-color .2s;
+}
+.advisory-highlight>svg {width:32px; height:32px; flex:none; color:var(--mint)}
+.advisory-highlight h3 {font-size:22px; letter-spacing:-.03em}
+.advisory-highlight p {font-size:15px; margin-top:3px}
+.advisory-highlight .text-link {margin-left:auto; flex:none}
+.advisory-highlight:hover {border-color:var(--mint)}
+.advisory-highlight:hover .text-link svg {transform:translateX(4px)}
+.advisory-meta {display:flex; align-items:center; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:16px}
+.archive .advisory-meta .severity {margin-bottom:0}
+.advisory[data-severity="Medium"] .severity,
+.choices button[data-topic="Medium"][aria-pressed="true"] {background:#302514; color:#ffcf80; border-color:#795928}
+.advisory[data-severity="Medium"] .severity::before {background:#ffbd55}
+.advisory .overline {text-transform:none; letter-spacing:.02em}
+.advisory .details h3 {margin:9px 0 14px}
+.advisory-id {font:13px/1.5 var(--mono); color:var(--copy); margin:auto 0 18px; overflow-wrap:anywhere}
+.advisory .byline {margin-top:0; gap:6px}
+.advisory .byline strong {margin-right:auto; color:var(--ink)}
+.advisory .byline svg {margin-left:0; color:var(--mint)}
+@media (max-width:760px) {
+  .advisory-highlight {display:grid; grid-template-columns:auto 1fr; gap:13px; padding:22px}
+  .advisory-highlight>svg {width:23px; height:23px}
+  .advisory-highlight div {display:contents}
+  .advisory-highlight h3 {font-size:19px; line-height:1.25}
+  .advisory-highlight p,.advisory-highlight .text-link {grid-column:1/-1; margin:0}
+}
+
 /* Featured disclosure */
 .spotlight {
   margin-top:22px;
@@ -175,7 +212,7 @@ em {font-style:normal; color:var(--mint)}
 .research-update strong {color:var(--mint); font-weight:550; white-space:nowrap; font-size:15px}
 .research-update strong::before {content:""; display:inline-block; width:7px; height:7px; margin:0 10px 2px 3px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px #48edce16}
 .research-update p {font-size:15px; line-height:1.6}
-.inner .research-update {margin:-10px 0 28px}
+.inner .research-update {margin-top:36px}
 @media(max-width:940px) {
   .research-update {display:grid; gap:6px}
   .spotlight .details {padding:22px}
@@ -462,8 +499,16 @@ kbd {padding:1px 5px; border:1px solid var(--line); border-radius:4px}
 }
 
 @media (min-width:761px) {
-  .filters {align-items:stretch}
-  .filters .choices {gap:8px}
-  .filters button {padding-inline:13px}
-  .filters .query {flex:1 1 230px; min-width:200px}
+  .filters {gap:16px}
+  .filters .choices {gap:8px; width:100%}
+  .filters button {padding-inline:12px; flex:auto; justify-content:center}
+  .filters .query {order:-1; width:100%}
+}
+@media (min-width:486px) and (max-width:1230px) {
+  .filters .choices {display:grid; width:100%; grid-template-columns:repeat(5,1fr)}
+  .choices button {padding-inline:6px; justify-content:center; line-height:1.3}
+}
+@media (max-width:375px) {
+  .choices button {padding-inline:6px; font-size:12px}
+  .query input {font-size:14px}
 }
